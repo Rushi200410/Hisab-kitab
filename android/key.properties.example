@@ -1,0 +1,7 @@
+# Copy to android/key.properties (git-ignored) AFTER you create your own keystore.
+# See docs/ANDROID_BUILD.md. NEVER commit key.properties or the .jks file.
+storePassword=<your keystore password>
+keyPassword=<your key password>
+keyAlias=upload
+# path relative to the android/ folder
+storeFile=../upload-keystore.jks

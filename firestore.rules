@@ -1,0 +1,129 @@
+rules_version = '2';
+
+// Splitwist security rules.
+// - Only group members (uid listed in groups/{gid}.memberUids) can touch group data.
+// - memberUids / inviteCode are changed ONLY by Cloud Functions (joinGroup) via the Admin SDK.
+// - Expenses and settlements are never hard-deleted (soft delete flag) and every
+//   expense change writes an immutable history entry, giving a tamper-evident audit trail.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function groupPath(gid) {
+      return /databases/$(database)/documents/groups/$(gid);
+    }
+    // State BEFORE the write (reads, updates).
+    function isMember(gid) {
+      return signedIn() && request.auth.uid in get(groupPath(gid)).data.memberUids;
+    }
+    // State AFTER the write (needed when a group and its first member/expense are
+    // created in the same offline batch).
+    function isMemberAfter(gid) {
+      return signedIn() && request.auth.uid in getAfter(groupPath(gid)).data.memberUids;
+    }
+    function archivedBefore(gid) {
+      return get(groupPath(gid)).data.get('archived', false) == true;
+    }
+    function archivedAfter(gid) {
+      return getAfter(groupPath(gid)).data.get('archived', false) == true;
+    }
+    // `invalid` / `invalidReason` are written only by the validateExpense /
+    // validateSettlement Cloud Functions. Clients may not set or change them.
+    function untouchedFlags(newD, oldD) {
+      return (!('invalid' in newD) || newD.invalid == oldD.get('invalid', false))
+        && (!('invalidReason' in newD) || newD.invalidReason == oldD.get('invalidReason', null));
+    }
+    function validExpense(d) {
+      return d.amount is int && d.amount > 0 && d.amount <= 1000000000
+        && d.description is string && d.description.size() > 0 && d.description.size() <= 200
+        && d.payers is map && d.splits is map
+        && d.splitType in ['equal', 'exact', 'percent', 'shares']
+        && d.rev is int
+        && d.deleted is bool;
+    }
+    function validSettlement(d) {
+      return d.amount is int && d.amount > 0 && d.amount <= 1000000000
+        && d.fromId is string && d.toId is string && d.fromId != d.toId
+        && d.deleted is bool;
+    }
+
+    match /users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+      // users/{uid}/aiUsage is written only by Cloud Functions (Admin SDK bypasses rules).
+    }
+
+    match /groups/{gid} {
+      allow read: if signedIn() && request.auth.uid in resource.data.memberUids;
+
+      allow create: if signedIn()
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.memberUids == [request.auth.uid]
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 80;
+
+      allow update: if signedIn()
+        && request.auth.uid in resource.data.memberUids
+        && request.resource.data.memberUids == resource.data.memberUids
+        && request.resource.data.inviteCode == resource.data.inviteCode
+        && request.resource.data.createdBy == resource.data.createdBy
+        // only the creator may archive / unarchive
+        && (request.resource.data.get('archived', false) == resource.data.get('archived', false)
+            || request.auth.uid == resource.data.createdBy);
+
+      allow delete: if false;
+
+      match /members/{mid} {
+        allow read: if isMember(gid);
+        allow create: if isMemberAfter(gid) && !archivedAfter(gid)
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.name.size() <= 60
+          && (request.resource.data.uid == null || request.resource.data.uid == request.auth.uid);
+        // uid can never be changed from the client (claiming goes through joinGroup).
+        allow update: if isMember(gid)
+          && request.resource.data.uid == resource.data.uid
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.name.size() <= 60;
+        allow delete: if false;
+      }
+
+      match /expenses/{eid} {
+        allow read: if isMember(gid);
+        allow create: if isMemberAfter(gid) && !archivedAfter(gid)
+          && validExpense(request.resource.data)
+          && request.resource.data.rev == 1
+          && !('invalid' in request.resource.data)
+          && !('invalidReason' in request.resource.data);
+        // rev must advance by exactly 1: if someone else edited the expense while
+        // you were offline, your stale edit is rejected instead of silently overwriting theirs.
+        allow update: if isMember(gid) && !archivedBefore(gid)
+          && validExpense(request.resource.data)
+          && request.resource.data.rev == resource.data.rev + 1
+          && untouchedFlags(request.resource.data, resource.data);
+        allow delete: if false;
+
+        match /history/{hid} {
+          allow read: if isMember(gid);
+          allow create: if isMemberAfter(gid);
+          allow update, delete: if false;
+        }
+      }
+
+      match /settlements/{sid} {
+        allow read: if isMember(gid);
+        allow create: if isMemberAfter(gid) && !archivedAfter(gid)
+          && validSettlement(request.resource.data)
+          && !('invalid' in request.resource.data)
+          && !('invalidReason' in request.resource.data);
+        allow update: if isMember(gid) && !archivedBefore(gid)
+          && validSettlement(request.resource.data)
+          && untouchedFlags(request.resource.data, resource.data);
+        allow delete: if false;
+      }
+    }
+  }
+}
