@@ -107,7 +107,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Splitwist'),
+        title: const Text('Hisab-Kitab'),
         actions: [
           IconButton(
             tooltip: 'Join with code',

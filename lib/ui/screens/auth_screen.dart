@@ -79,7 +79,7 @@ class _AuthScreenState extends State<AuthScreen> {
                     Icon(Icons.call_split, size: 56, color: cs.primary),
                     const SizedBox(height: 8),
                     Text(
-                      'Splitwist',
+                      'Hisab-Kitab',
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.headlineMedium,
                     ),

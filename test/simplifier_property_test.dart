@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:splitwist/core/debt_simplifier.dart';
+import 'package:hisab_kitab/core/debt_simplifier.dart';
 
 Map<String, int> _apply(Map<String, int> net, List<Transfer> plan) {
   final after = Map<String, int>.of(net);

@@ -1,6 +1,6 @@
 # Firebase setup (do this in YOUR Firebase account; nothing here is deployed for you)
 
-Use **two projects**: `splitwist-dev` (testing) and `splitwist-prod` (your friends). Repeat the steps for each.
+Use **two projects**: `hisabkitab-dev` (testing) and `hisabkitab-prod` (your friends). Repeat the steps for each.
 
 ## 1. Create the project and database
 1. console.firebase.google.com → Add project. Upgrade to the **Blaze** plan (Cloud Functions need it; a friends-only app costs pennies). Set a **budget alert** (Billing → Budgets & alerts, e.g. ₹500).
@@ -50,7 +50,7 @@ gcloud firestore backups schedules create --database='(default)' --recurrence=da
 ## 7. Verify security rules locally (needs Java + Firebase CLI; downloads the emulator)
 ```bash
 cd rules-tests && npm install && cd ..
-firebase emulators:exec --only firestore --project demo-splitwist "cd rules-tests && npm test"
+firebase emulators:exec --only firestore --project demo-hisabkitab "cd rules-tests && npm test"
 ```
 
 ## What stays in YOUR hands

@@ -16,7 +16,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.kaizencoders.splitwist"
+    namespace = "com.kaizencoders.hisabkitab"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -27,7 +27,7 @@ android {
 
     defaultConfig {
         // Changing the application id later creates a different app (separate data, new Play listing).
-        applicationId = "com.kaizencoders.splitwist"
+        applicationId = "com.kaizencoders.hisabkitab"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         // From pubspec.yaml `version: name+build` (e.g. 1.0.0+1).

@@ -50,7 +50,7 @@ echo "Built: $APK"
 if command -v adb >/dev/null 2>&1 && [ "$(adb devices | grep -c -w device)" -ge 1 ]; then
   echo "Installing on connected phone..."
   adb install -r "$APK"
-  echo "Done. Open 'Splitwist' on your phone."
+  echo "Done. Open 'Hisab-Kitab' on your phone."
 else
   echo "No phone detected via adb. Copy $APK to your phone and open it (allow 'install unknown apps')."
 fi

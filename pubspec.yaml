@@ -1,4 +1,4 @@
-name: splitwist
+name: hisab_kitab
 description: Offline-first group expense splitting with UPI settle-up and AI helpers.
 publish_to: 'none'
 version: 1.0.0+1

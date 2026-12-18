@@ -3,7 +3,7 @@
 class AppConfig {
   AppConfig._();
 
-  /// e.g. https://kaizencoders.com/splitwist/privacy
+  /// e.g. https://kaizencoders.com/hisab_kitab/privacy
   static const String privacyPolicyUrl = '';
 
   /// e.g. support@kaizencoders.com

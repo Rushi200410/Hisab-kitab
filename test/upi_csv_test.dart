@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:splitwist/core/csv_safety.dart';
-import 'package:splitwist/core/upi.dart';
+import 'package:hisab_kitab/core/csv_safety.dart';
+import 'package:hisab_kitab/core/upi.dart';
 
 void main() {
   group('UPI deep link', () {
@@ -9,7 +9,7 @@ void main() {
         upiId: 'rahul@okaxis',
         name: 'Rahul Sharma',
         amountPaise: 45050,
-        note: 'Splitwist Goa trip',
+        note: 'Hisab-Kitab Goa trip',
       );
       expect(u.scheme, 'upi');
       expect(u.host, 'pay');
@@ -17,7 +17,7 @@ void main() {
       expect(u.queryParameters['pn'], 'Rahul Sharma');
       expect(u.queryParameters['am'], '450.50');
       expect(u.queryParameters['cu'], 'INR');
-      expect(u.queryParameters['tn'], 'Splitwist Goa trip');
+      expect(u.queryParameters['tn'], 'Hisab-Kitab Goa trip');
     });
 
     test(

@@ -1,5 +1,5 @@
 'use strict';
-process.env.GCLOUD_PROJECT = 'demo-splitwist';
+process.env.GCLOUD_PROJECT = 'demo-hisabkitab';
 process.env.ANTHROPIC_API_KEY = 'test-key';
 
 const { test, beforeEach } = require('node:test');
@@ -7,7 +7,7 @@ const assert = require('node:assert');
 const admin = require('firebase-admin');
 const { install } = require('./fake_firestore');
 
-admin.initializeApp({ projectId: 'demo-splitwist' });
+admin.initializeApp({ projectId: 'demo-hisabkitab' });
 const realInit = admin.initializeApp;
 admin.initializeApp = () => {};              // index.js calls it again; the app already exists
 const fs = install();                       // must run BEFORE index.js captures admin.firestore()

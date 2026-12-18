@@ -1,6 +1,6 @@
 import 'package:intl/intl.dart';
 
-/// All money in Splitwist is stored as integer paise (₹1 = 100 paise) so
+/// All money in Hisab-Kitab is stored as integer paise (₹1 = 100 paise) so
 /// splits always add up exactly. Never store rupees as doubles.
 class Money {
   Money._();

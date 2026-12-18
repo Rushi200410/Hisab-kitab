@@ -78,7 +78,7 @@ Future<void> main() async {
       cacheSizeBytes: Settings.CACHE_SIZE_UNLIMITED,
     );
 
-    runApp(const SplitwistApp());
+    runApp(const HisabKitabApp());
   }, _reportError);
 }
 

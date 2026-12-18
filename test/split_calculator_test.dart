@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:splitwist/core/money.dart';
-import 'package:splitwist/core/split_calculator.dart';
-import 'package:splitwist/models/expense.dart';
+import 'package:hisab_kitab/core/money.dart';
+import 'package:hisab_kitab/core/split_calculator.dart';
+import 'package:hisab_kitab/models/expense.dart';
 
 int _sum(Map<String, int> m) => m.values.fold(0, (a, b) => a + b);
 

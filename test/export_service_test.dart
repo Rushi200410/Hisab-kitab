@@ -3,11 +3,11 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:splitwist/models/expense.dart';
-import 'package:splitwist/models/member.dart';
-import 'package:splitwist/models/settlement.dart';
-import 'package:splitwist/services/export_service.dart';
-import 'package:splitwist/core/debt_simplifier.dart';
+import 'package:hisab_kitab/models/expense.dart';
+import 'package:hisab_kitab/models/member.dart';
+import 'package:hisab_kitab/models/settlement.dart';
+import 'package:hisab_kitab/services/export_service.dart';
+import 'package:hisab_kitab/core/debt_simplifier.dart';
 
 ReportData _data() {
   const members = [

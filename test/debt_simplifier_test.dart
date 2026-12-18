@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:splitwist/core/balance_engine.dart';
-import 'package:splitwist/core/debt_simplifier.dart';
-import 'package:splitwist/models/expense.dart';
-import 'package:splitwist/models/settlement.dart';
+import 'package:hisab_kitab/core/balance_engine.dart';
+import 'package:hisab_kitab/core/debt_simplifier.dart';
+import 'package:hisab_kitab/models/expense.dart';
+import 'package:hisab_kitab/models/settlement.dart';
 
 Expense _exp(
   String id,

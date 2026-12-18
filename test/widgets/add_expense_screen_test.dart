@@ -2,10 +2,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
-import 'package:splitwist/models/member.dart';
-import 'package:splitwist/repositories/group_repository.dart';
-import 'package:splitwist/state/group_state.dart';
-import 'package:splitwist/ui/screens/add_expense_screen.dart';
+import 'package:hisab_kitab/models/member.dart';
+import 'package:hisab_kitab/repositories/group_repository.dart';
+import 'package:hisab_kitab/state/group_state.dart';
+import 'package:hisab_kitab/ui/screens/add_expense_screen.dart';
 
 Finder _field(String labelStart) => find.byWidgetPredicate(
   (w) =>

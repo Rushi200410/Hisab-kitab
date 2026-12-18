@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Run AFTER `flutter create .` — adds the platform bits Splitwist needs so the
+Run AFTER `flutter create .` — adds the platform bits Hisab-Kitab needs so the
 one-tap UPI payment works:
 
   Android: <queries> entry so the app may see/launch UPI apps (Android 11+)

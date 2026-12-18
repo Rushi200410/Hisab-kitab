@@ -16,14 +16,14 @@ import 'ui/screens/auth_screen.dart';
 import 'ui/screens/home_screen.dart';
 import 'ui/theme.dart';
 
-class SplitwistApp extends StatefulWidget {
-  const SplitwistApp({super.key});
+class HisabKitabApp extends StatefulWidget {
+  const HisabKitabApp({super.key});
 
   @override
-  State<SplitwistApp> createState() => _SplitwistAppState();
+  State<HisabKitabApp> createState() => _HisabKitabAppState();
 }
 
-class _SplitwistAppState extends State<SplitwistApp> {
+class _HisabKitabAppState extends State<HisabKitabApp> {
   final GlobalKey<ScaffoldMessengerState> _messengerKey =
       GlobalKey<ScaffoldMessengerState>();
   StreamSubscription<String>? _errorSub;
@@ -67,7 +67,7 @@ class _SplitwistAppState extends State<SplitwistApp> {
         ),
       ],
       child: MaterialApp(
-        title: 'Splitwist',
+        title: 'Hisab-Kitab',
         debugShowCheckedModeBanner: false,
         scaffoldMessengerKey: _messengerKey,
         theme: buildTheme(Brightness.light),

@@ -1,5 +1,5 @@
 {
-  "name": "splitwist-rules-tests",
+  "name": "hisab-kitab-rules-tests",
   "private": true,
   "scripts": { "test": "node --test" },
   "devDependencies": {

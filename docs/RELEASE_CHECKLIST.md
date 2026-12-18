@@ -1,11 +1,11 @@
-# Splitwist – release checklist
+# Hisab-Kitab – release checklist
 
 Work top to bottom. Items marked ⚠ are store-rejection or data-loss risks.
 
 ## 0. Verify the build (never done in the authoring environment)
 - [ ] `flutter pub get && flutter analyze` – fix anything it reports
 - [ ] `flutter test`
-- [ ] `cd rules-tests && npm install` then `firebase emulators:exec --only firestore --project demo-splitwist "cd rules-tests && npm test"`
+- [ ] `cd rules-tests && npm install` then `firebase emulators:exec --only firestore --project demo-hisabkitab "cd rules-tests && npm test"`
 - [ ] Manual test on a **real Android and a real iPhone** (see §6)
 
 ## 1. Firebase project hygiene

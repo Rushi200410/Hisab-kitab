@@ -1,4 +1,4 @@
-// Run with: firebase emulators:exec --only firestore --project demo-splitwist "cd rules-tests && npm test"
+// Run with: firebase emulators:exec --only firestore --project demo-hisabkitab "cd rules-tests && npm test"
 const { test, before, after, beforeEach } = require('node:test');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -10,7 +10,7 @@ const { doc, getDoc, setDoc, updateDoc, writeBatch, collection } = require('fire
 let env;
 before(async () => {
   env = await initializeTestEnvironment({
-    projectId: 'demo-splitwist',
+    projectId: 'demo-hisabkitab',
     firestore: { rules: fs.readFileSync(path.join(__dirname, '..', 'firestore.rules'), 'utf8') },
   });
 });

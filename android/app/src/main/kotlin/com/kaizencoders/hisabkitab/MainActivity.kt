@@ -1,4 +1,4 @@
-package com.kaizencoders.splitwist
+package com.kaizencoders.hisabkitab
 
 import io.flutter.embedding.android.FlutterActivity
 

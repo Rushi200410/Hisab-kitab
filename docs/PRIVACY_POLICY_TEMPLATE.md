@@ -1,8 +1,8 @@
-# Splitwist Privacy Policy (template – edit, have it reviewed, then host it)
+# Hisab-Kitab Privacy Policy (template – edit, have it reviewed, then host it)
 
 _Last updated: <date>_
 
-**Who we are:** Splitwist is operated by <your name / business>, contact: <support email>.
+**Who we are:** Hisab-Kitab is operated by <your name / business>, contact: <support email>.
 
 ## What we collect
 - **Account:** email address and the name you choose.
@@ -10,7 +10,7 @@ _Last updated: <date>_
 - **Group data you enter:** group names, member names (including guests you add), expenses, amounts, categories, notes/descriptions, payments you record.
 - **Technical data:** diagnostic/crash information and app-integrity (App Check) tokens needed to keep the service secure.
 
-We do **not** collect your contacts, location, or payment credentials. UPI payments happen in your own UPI app; Splitwist only opens it with a pre-filled request.
+We do **not** collect your contacts, location, or payment credentials. UPI payments happen in your own UPI app; Hisab-Kitab only opens it with a pre-filled request.
 
 ## How we use it
 To run the app (sync groups between members, calculate balances, generate reports), to secure the service, and to provide the AI features below.
@@ -29,7 +29,7 @@ Data is stored in Google Firebase (region <region>) and encrypted in transit. So
 - **Delete your account** in Profile → Delete account. Your login and profile are deleted; your name remains in shared groups as an anonymous guest so other members' balances stay correct. To request deletion without the app, email <support email>.
 
 ## Children
-Splitwist is not directed to children under 13.
+Hisab-Kitab is not directed to children under 13.
 
 ## Changes
 We will post updates here and change the date above.

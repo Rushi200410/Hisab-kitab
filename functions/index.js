@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Splitwist Cloud Functions
+ * Hisab-Kitab Cloud Functions
  *  - tripSummary   : AI narrative summary of a group's trip expenses
  *  - parseExpense  : AI parsing of "Dinner 1200, I paid, split with Rahul" into structured data
  *  - previewGroup  : look up a group by invite code (name + claimable guests)

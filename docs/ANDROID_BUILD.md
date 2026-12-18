@@ -1,8 +1,8 @@
-# Building Splitwist for Android
+# Building Hisab-Kitab for Android
 
 The `android/` folder is complete (generated from Flutter's current stable template: Gradle 9.5.0, AGP 9.3.1, Kotlin 2.4.20, compile/target SDK 36, min SDK = Flutter default). `gradlew` and the wrapper jar are created automatically by Flutter on the first build.
 
-Application id: **`com.kaizencoders.splitwist`** (change it in `android/app/build.gradle.kts` + `MainActivity.kt` folder/package *before* your first Firebase registration; changing it later means a different app).
+Application id: **`com.kaizencoders.hisabkitab`** (change it in `android/app/build.gradle.kts` + `MainActivity.kt` folder/package *before* your first Firebase registration; changing it later means a different app).
 
 ## Prerequisites
 Flutter (stable), Android Studio or the Android SDK command-line tools, JDK 17+. Run `flutter doctor` and fix anything red.

@@ -296,7 +296,7 @@ class _SettleSheetState extends State<SettleSheet> {
       upiId: upi,
       name: to.name,
       amountPaise: amount,
-      note: 'Splitwist ${s.group?.name ?? ''}'.trim(),
+      note: 'Hisab-Kitab ${s.group?.name ?? ''}'.trim(),
     );
     try {
       final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);

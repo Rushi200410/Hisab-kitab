@@ -1,4 +1,4 @@
-# Install Splitwist on your Android phone: quick start
+# Install Hisab-Kitab on your Android phone: quick start
 
 ## What you need (one time)
 - A computer with **Flutter** (`flutter doctor` all green for Android), **Node.js 22**, `firebase-tools`, `flutterfire_cli`

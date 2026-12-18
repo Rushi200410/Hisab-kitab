@@ -1,4 +1,4 @@
-# Splitwist: implementation & verification report
+# Hisab-Kitab: implementation & verification report
 
 _Environment limits that shaped this report:_ the authoring sandbox could reach GitHub, npm, PyPI and conda only. **pub.dev, the Flutter engine artifacts, Gradle/Maven and the Android SDK were unreachable**, so the Flutter app could not be run or built into an APK, and the Firestore emulator (needed to *execute* rules tests) could not be downloaded. A real Dart 3.14.3 SDK (conda-forge) and Node 22 were available. In a later pass the real Flutter framework and plugin **sources were assembled from GitHub** (see §2a), which made a genuine type-check of the whole app possible.
 
@@ -16,7 +16,7 @@ _Environment limits that shaped this report:_ the authoring sandbox could reach 
 | PDF | Bundled Noto Sans (₹ glyph verified present) + Noto Sans Devanagari fallback; amounts now print as ₹. Emoji are not covered (documented). |
 | CSV | Formula-injection guard extracted to `core/csv_safety.dart`, now also covers tab/CR/newline and leading-whitespace tricks. |
 | Observability | Crashlytics wired into Flutter/zone/platform error handlers (release only); failed background writes surface to the user. |
-| Android | Complete `android/` project from Flutter's current stable templates (AGP 9.3.1, Gradle 9.5.0, Kotlin 2.4.20, SDK 36), app id `com.kaizencoders.splitwist`, INTERNET permission, UPI `<queries>`, launcher + adaptive icon, Android 12 splash, `key.properties` release signing (falls back to debug key, with a warning), `allowBackup=false`. |
+| Android | Complete `android/` project from Flutter's current stable templates (AGP 9.3.1, Gradle 9.5.0, Kotlin 2.4.20, SDK 36), app id `com.kaizencoders.hisabkitab`, INTERNET permission, UPI `<queries>`, launcher + adaptive icon, Android 12 splash, `key.properties` release signing (falls back to debug key, with a warning), `allowBackup=false`. |
 | Startup | Missing Firebase config shows a clear setup screen instead of a blank crash. |
 | Docs/CI | `FIREBASE_SETUP.md`, `ANDROID_BUILD.md`, `RELEASE_CHECKLIST.md`, privacy-policy template, GitHub Actions (format, analyze, test, functions tests, rules tests, APK build). |
 

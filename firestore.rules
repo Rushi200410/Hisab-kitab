@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// Splitwist security rules.
+// Hisab-Kitab security rules.
 // - Only group members (uid listed in groups/{gid}.memberUids) can touch group data.
 // - memberUids / inviteCode are changed ONLY by Cloud Functions (joinGroup) via the Admin SDK.
 // - Expenses and settlements are never hard-deleted (soft delete flag) and every

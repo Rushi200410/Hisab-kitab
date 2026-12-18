@@ -151,7 +151,7 @@ class MembersTab extends StatelessWidget {
                       tooltip: 'Share',
                       icon: const Icon(Icons.share),
                       onPressed: () => Share.share(
-                        'Join "${s.group?.name}" on Splitwist! Open the app → Join with code → $code',
+                        'Join "${s.group?.name}" on Hisab-Kitab! Open the app → Join with code → $code',
                       ),
                     ),
                   ],
