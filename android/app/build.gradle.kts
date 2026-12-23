@@ -58,6 +58,9 @@ android {
                 logger.warn("WARNING: android/key.properties not found - signing the release build with the DEBUG key.")
                 signingConfigs.getByName("debug")
             }
+                configure<com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension> {
+                mappingFileUploadEnabled = false
+            }
         }
     }
 }
